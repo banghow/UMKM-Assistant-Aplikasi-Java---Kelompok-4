@@ -1,0 +1,17 @@
+# File sensitif (password MySQL lokal jangan di-push ke GitHub)
+src/main/resources/db.properties
+
+# Hasil build Maven & Java
+target/
+*.class
+*.war
+*.jar
+
+# File sementara Apache NetBeans
+nbproject/private/
+
+# File sistem macOS / Windows & file lock dokumen Word
+.DS_Store
+Thumbs.db
+~$*.docx
+~$*.xlsx

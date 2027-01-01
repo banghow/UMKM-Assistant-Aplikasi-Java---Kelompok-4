@@ -1,0 +1,155 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%@ taglib prefix="u" uri="http://kelompok4.umkm.com/tags" %>
+<%@ taglib prefix="t" tagdir="/WEB-INF/tags" %>
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pisang Ijo Royo-Royo — Kasir &amp; Asisten UMKM</title>
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('umkm_pbo_theme_v2') || 'light';
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="${pageContext.request.contextPath}/assets/css/style.css?v=20270102-5" rel="stylesheet">
+</head>
+<body>
+<div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop no-print"></div>
+
+    <aside id="appSidebar" class="app-sidebar no-print">
+        <a href="${pageContext.request.contextPath}${penggunaAktif.role.label == 'Administrator' ? '/akun' : '/dashboard'}" class="sidebar-brand">
+            <span class="brand-mark" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"/>
+                    <path d="M6 12a6 6 0 0 0 12 0"/>
+                    <path d="M8 18h8"/>
+                    <path d="M12 12c0-4 2.5-6.5 6-7-1 3.5-2.5 5.5-6 7z"/>
+                </svg>
+            </span>
+            <span>
+                <span class="brand-name d-block">Pisang Ijo Royo-Royo</span>
+                <span class="brand-sub d-block">Kasir &amp; Operasional UMKM</span>
+            </span>
+        </a>
+
+        <nav id="nav" class="sidebar-nav" aria-label="Menu Utama">
+            <div class="sidebar-section-label">Menu Navigasi</div>
+            <c:forEach var="menu" items="${menuAktif}">
+                <c:choose>
+                    <c:when test="${menu == 'Dashboard'}"><c:set var="menuUrl" value="/dashboard"/></c:when>
+                    <c:when test="${menu == 'Kasir'}"><c:set var="menuUrl" value="/kasir"/></c:when>
+                    <c:when test="${menu == 'Riwayat Transaksi'}"><c:set var="menuUrl" value="/transaksi"/></c:when>
+                    <c:when test="${menu == 'Produk'}"><c:set var="menuUrl" value="/produk"/></c:when>
+                    <c:when test="${menu == 'Bahan Baku'}"><c:set var="menuUrl" value="/bahan"/></c:when>
+                    <c:when test="${menu == 'Resep'}"><c:set var="menuUrl" value="/resep"/></c:when>
+                    <c:when test="${menu == 'Keuangan'}"><c:set var="menuUrl" value="/keuangan"/></c:when>
+                    <c:when test="${menu == 'Laporan'}"><c:set var="menuUrl" value="/laporan"/></c:when>
+                    <c:when test="${menu == 'Analisis'}"><c:set var="menuUrl" value="/analisis"/></c:when>
+                    <c:when test="${menu == 'Manajemen Pengguna'}"><c:set var="menuUrl" value="/akun"/></c:when>
+                    <c:otherwise><c:set var="menuUrl" value="/dashboard"/></c:otherwise>
+                </c:choose>
+                <a href="${pageContext.request.contextPath}${menuUrl}"
+                   class="sidebar-link ${activeNav == menu ? 'active' : ''}">
+                    <c:choose>
+                        <c:when test="${menu == 'Dashboard'}">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                        </c:when>
+                        <c:when test="${menu == 'Kasir'}">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h8M6 12h4M14 12h4M6 16h12"/></svg>
+                        </c:when>
+                        <c:when test="${menu == 'Riwayat Transaksi'}">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18l-2.5-1.8L15 21l-3-1.8L9 21l-2.5-1.8L4 21z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+                        </c:when>
+                        <c:when test="${menu == 'Produk'}">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+                        </c:when>
+                        <c:when test="${menu == 'Bahan Baku'}">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
+                        </c:when>
+                        <c:when test="${menu == 'Resep'}">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg>
+                        </c:when>
+                        <c:when test="${menu == 'Keuangan'}">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>
+                        </c:when>
+                        <c:when test="${menu == 'Laporan'}">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+                        </c:when>
+                        <c:when test="${menu == 'Analisis'}">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+                        </c:when>
+                        <c:otherwise>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </c:otherwise>
+                    </c:choose>
+                    <span><c:out value="${menu}"/></span>
+                </a>
+            </c:forEach>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-shop-status">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <span>Toko Berjalan</span>
+            </div>
+            <div class="mb-2">Pisang Ijo Royo-Royo &bull; Asisten UMKM</div>
+            <div class="d-lg-none pt-2" style="border-top: 1px solid var(--border);">
+                <div class="fw-semibold text-secondary-ink mb-1"><c:out value="${penggunaAktif.namaLengkap}"/></div>
+                <a href="${pageContext.request.contextPath}/ganti-sandi" class="small fw-semibold text-decoration-none" style="color: var(--accent-strong);">
+                    Profil &amp; Ganti Sandi &rarr;
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <div class="app-workspace">
+        <header class="topbar no-print">
+            <div class="topbar-left">
+                <button type="button" id="sidebarToggle" class="sidebar-toggle" aria-label="Buka menu navigasi">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <span class="topbar-crumb"><c:out value="${not empty activeNav ? activeNav : 'UMKM Assistant'}"/></span>
+                <span class="topbar-date d-none d-sm-inline-flex">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span id="topbarDate">Hari Ini</span>
+                </span>
+            </div>
+
+            <div class="topbar-tools">
+                <div class="user-chip" title="<c:out value='${penggunaAktif.namaLengkap}'/>">
+                    <span class="user-avatar"><c:out value="${fn:substring(penggunaAktif.namaLengkap, 0, 1)}"/></span>
+                    <span class="user-chip-name d-none d-md-inline"><c:out value="${penggunaAktif.namaLengkap}"/></span>
+                    <c:if test="${not fn:contains(penggunaAktif.namaLengkap, penggunaAktif.role.label)}">
+                        <span class="user-chip-role d-none d-lg-inline">&bull; <c:out value="${penggunaAktif.role.label}"/></span>
+                    </c:if>
+                </div>
+                <a href="${pageContext.request.contextPath}/ganti-sandi" class="btn-ghost d-none d-md-inline-flex">Ganti Sandi</a>
+                <button type="button" id="themeToggle" class="btn-ghost">Mode Gelap</button>
+                <form method="post" action="${pageContext.request.contextPath}/logout" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-outline-secondary">Keluar</button>
+                </form>
+            </div>
+        </header>
+
+        <main class="content">
+            <c:if test="${not empty flashSukses}">
+                <div class="flash-alert ok mb-3" role="status">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span><c:out value="${flashSukses}"/></span>
+                </div>
+            </c:if>
+            <c:if test="${not empty flashError}">
+                <div class="flash-alert err mb-3" role="alert">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <span><c:out value="${flashError}"/></span>
+                </div>
+            </c:if>
