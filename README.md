@@ -1,10 +1,8 @@
-# UMKM Assistant — Aplikasi Web Manajemen Penjualan, Stok Bahan Baku, Keuangan & Insight UMKM
+# UMKM Assistant Aplikasi Web Manajemen Penjualan, Stok Bahan Baku, Keuangan & Insight UMKM
 
 Aplikasi web berbasis **Java (Servlet, JSP, JSTL & JDBC MySQL)** dengan arsitektur **Model-View-Controller (MVC)** yang dirancang menggunakan pendekatan **Pemrograman Berorientasi Objek (PBO)**. Studi kasus proyek ini adalah usaha kuliner **Pisang Ijo Royo-Royo**.
 
 Proyek ini dikembangkan oleh **Kelompok 4** untuk memenuhi Tugas Besar Mata Kuliah **Pemrograman Berorientasi Objek**, Program Studi Teknologi Informasi, Fakultas Informatika, **Universitas Telkom Surabaya** (Dosen Pengampu: Yohanes Setiawan, S.Si., M.Kom.).
-
----
 
 ## Deskripsi Proyek & Latar Belakang
 
@@ -16,8 +14,6 @@ Banyak pelaku Usaha Mikro, Kecil, dan Menengah (UMKM) masih mencatat penjualan, 
 2. **Manajemen Stok Produk & Bahan Baku**: Pencatatan mutasi stok lengkap (`stok_awal`, `stok_masuk`, `stok_keluar`, alasan perubahan, pelaku, dan kondisi `Aman` / `Menipis` / `Habis`).
 3. **Catatan Keuangan & Laporan Terpadu**: Pemasukan penjualan tercatat otomatis dan terkunci dari modifikasi manual, sementara pengeluaran/pemasukan lain (listrik, gaji, modal, belanja bahan) dicatat di menu Keuangan, dilengkapi 5 jenis laporan siap cetak dan ekspor CSV.
 4. **UMKM Assistant (Rule-Based Insight)**: Mesin analisis berbasis aturan (*jika-maka*) yang mengevaluasi stok menipis, pengeluaran melebihi pemasukan, produk terlaris, dan tren penjualan antar-periode untuk memberi saran tindakan kepada pemilik usaha.
-
----
 
 ## Peran Pengguna & Hak Akses
 
@@ -39,8 +35,6 @@ Aplikasi membagi hak akses ke dalam tiga peran yang mewarisi kelas abstrak `Peng
 | Laporan | Semua (5 Jenis) | Terbatas (Transaksi & Stok) | - |
 | Analisis Data & UMKM Assistant | Ya | - | - |
 
----
-
 ## Arsitektur & Penerapan Konsep OOP
 
 Aplikasi ini mengimplementasikan **45 class utama, 9 enumeration, 7 class DAO, serta lapisan Servlet Controller & JSP View**:
@@ -54,8 +48,6 @@ Aplikasi ini mengimplementasikan **45 class utama, 9 enumeration, 7 class DAO, s
 | **Encapsulation** | Atribut `private`/`protected` dengan validasi di method domain (`tambahStok`, `kurangiStok`, `sesuaikanStok` menjaga stok tidak pernah minus; kata sandi hanya disimpan sebagai SHA-256 + salt acak 32 karakter) |
 | **Composition & Aggregation** | Komposisi: `TransaksiPenjualan` memiliki `DetailTransaksi`, `Resep` memiliki `ItemResep`. Agregasi: `Laporan` merangkum `BarisLaporan`, `UmkmAssistant` mengelola daftar `AturanInsight`, `ProdukManager` & `BahanManager` mengelola koleksi objek |
 | **Design Patterns** | **Singleton** (`SesiLogin`), **Factory** (`LaporanFactory.buat()`, `Dashboard.untuk()`), **Template Method** (`Laporan.generate()`), **Strategy** (`AturanInsight` pada `UmkmAssistant`), **DAO + MVC** |
-
----
 
 ## Pembagian Tugas Kelompok 4
 
@@ -76,8 +68,6 @@ Pengembangan dikerjakan secara modular per fitur utuh (Model OOP, logika bisnis,
 3. **Tahap Integrasi 1 (Alur Penjualan End-to-End)**: Menghubungkan `ProdukManager` (Fathur) dan `Resep` / `BahanManager` (Gabriel) ke dalam `PengelolaTransaksi` (Verrel) agar penjualan memotong stok produk dan bahan baku secara atomik.
 4. **Tahap Integrasi 2 (Keuangan, Laporan & Insight)**: Menyambungkan `Transaksi` & `Periode` ke `PengelolaKeuangan` dan `LaporanFactory` (Rafael), lalu menghubungkan seluruh data operasional ke `AnalisisData`, `UmkmAssistant`, dan `Dashboard` (Jecolin).
 5. **Tahap Pengujian & Stabilisasi**: Menulis unit test JUnit 5 dan menguji seluruh skenario hak akses peran serta alur bisnis di Apache Tomcat 9 + MySQL.
-
----
 
 ## Struktur Proyek
 
@@ -124,8 +114,6 @@ umkm-assistant-java-web/
 - **Build & Testing**: Apache Maven & JUnit 5 (Jupiter)
 - **IDE**: Apache NetBeans IDE
 
----
-
 ## Cara Menjalankan Proyek
 
 ### 1. Siapkan Database MySQL
@@ -159,8 +147,6 @@ Kemudian akses aplikasi di browser:
 ```text
 http://localhost:8080/umkm-assistant/
 ```
-
----
 
 ## Akun Demo Awal
 
